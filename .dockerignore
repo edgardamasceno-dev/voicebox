@@ -8,7 +8,7 @@ tauri/
 landing/
 docs/
 mlx-test/
-scripts/
+# scripts/ kept in context — Dockerfile COPYs scripts/rocm-entrypoint.sh
 
 # Dependencies & build artifacts (rebuilt in Docker)
 node_modules/

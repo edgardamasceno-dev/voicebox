@@ -14,12 +14,9 @@ services:
       - "127.0.0.1:17600:17493"
 
     volumes:
-      # Bind-mount for generated audio (customize the host path as needed)
-      # Host side:      ./output/
-      # Container side: /app/data/generations/
-      - ./output:/app/data/generations
-
-      # Named volume for profiles, DB, cache (persists across container restarts)
+      # Named volume for profiles, DB, generations, cache (persists across
+      # restarts). Generated audio lives under /app/data/generations inside
+      # this volume — no host bind, so it stays writable by the voicebox user.
       - voicebox-data:/app/data
 
       # HuggingFace model cache (so models aren't re-downloaded on rebuild)

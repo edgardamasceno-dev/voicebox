@@ -89,9 +89,11 @@ COPY --chown=voicebox:voicebox backend/ /app/backend/
 # Copy built frontend from frontend stage
 COPY --from=frontend --chown=voicebox:voicebox /build/web/dist /app/frontend/
 
-# Create data directories owned by non-root user
+# Create data + model-cache dirs owned by the non-root user, so mounted named
+# volumes initialise with voicebox ownership (the server runs as voicebox).
 RUN mkdir -p /app/data/generations /app/data/profiles /app/data/cache \
-    && chown -R voicebox:voicebox /app/data
+    /home/voicebox/.cache/huggingface \
+    && chown -R voicebox:voicebox /app/data /home/voicebox/.cache
 
 # Expose the API port
 EXPOSE 17493
